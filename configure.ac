@@ -499,10 +499,12 @@ AM_CONDITIONAL(RUN_CHECK_SCRIPTS, [test "x$run_check_scripts" = xyes])
 dnl
 dnl Native language support.
 dnl
-# If issues found with using a different gettext version than below and
-# performing a crossbuild, update AM_GNU_GETTEXT_VERSION to match and
-# run autogen.sh to update necessary files.
-AM_GNU_GETTEXT_VERSION([0.21])
+dnl autopoint copies the gettext infrastructure of the installed gettext
+dnl version (at least 0.19.6) into the tree. Those files are not tracked.
+dnl autoreconf < 2.70 only runs autopoint if AM_GNU_GETTEXT_VERSION is used,
+dnl autopoint >= 0.19.6 ignores it in favour of AM_GNU_GETTEXT_REQUIRE_VERSION.
+AM_GNU_GETTEXT_VERSION([0.19.6])
+AM_GNU_GETTEXT_REQUIRE_VERSION([0.19.6])
 AM_GNU_GETTEXT([external], [need-ngettext])
 LIBS="$LTLIBINTL $LIBS"
 if test "x${prefix}" = xNONE; then
