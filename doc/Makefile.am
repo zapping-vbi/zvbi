@@ -1,7 +1,6 @@
 ## Process this file with automake to produce Makefile.in
 
 EXTRA_DIST = \
-	Doxyfile \
 	zvbi_525.gif \
 	zvbi_525.ps \
 	zvbi_625.gif \

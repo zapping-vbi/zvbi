@@ -28,6 +28,12 @@
 #include "src/misc.h"		/* mktime(), timegm() */
 #include "test-pdc.h"
 
+/* Central European Time as a POSIX TZ string. Since tzdata 2024b
+   "CET" is only a backward compatibility link, which Debian and Ubuntu
+   ship in the separate tzdata-legacy package. When the zone file is
+   missing glibc interprets "CET" as UTC and the tests fail. */
+#define TZ_CET "CET-1CEST,M3.5.0,M10.5.0/3"
+
 #if 0 /* for debugging */
 
 static void
@@ -345,7 +351,7 @@ test_pty_validity_window	(void)
 	time_t t;
 
 	assert_pty_validity_window ((time_t) -1, "UTC");
-	assert_pty_validity_window ((time_t) -1, "CET");
+	assert_pty_validity_window ((time_t) -1, TZ_CET);
 
 	/* GNU libc setenv() doesn't seem to care. "" may be a
 	   shorthand for UTC. */
@@ -360,20 +366,20 @@ test_pty_validity_window	(void)
 		   (unless there was a negative DST offset). */
 		assert_pty_validity_window (TIME_MIN, "UTC",
 					    TRUE, 0, TIME_MIN);
-		assert_pty_validity_window (TIME_MIN, "CET",
+		assert_pty_validity_window (TIME_MIN, TZ_CET,
 					    TRUE, 0, TIME_MIN);
 	}
 
 	if (TIME_MAX <= 0x7FFFFFFF) {
 		t = TIME_MAX - 30 * 24 * 60 * 60;
 		assert_pty_validity_window (t, "UTC", TRUE, 0, t);
-		assert_pty_validity_window (t, "CET", TRUE, 0, t);
+		assert_pty_validity_window (t, TZ_CET, TRUE, 0, t);
 		t = TIME_MAX - 26 * 24 * 60 * 60;
 		assert_pty_validity_window (t, "UTC", FALSE, EOVERFLOW);
-		assert_pty_validity_window (t, "CET", FALSE, EOVERFLOW);
+		assert_pty_validity_window (t, TZ_CET, FALSE, EOVERFLOW);
 		assert_pty_validity_window (TIME_MAX, "UTC",
 					    FALSE, EOVERFLOW);
-		assert_pty_validity_window (TIME_MAX, "CET",
+		assert_pty_validity_window (TIME_MAX, TZ_CET,
 					    FALSE, EOVERFLOW);
 	}
 
@@ -492,7 +498,7 @@ assert_pil_validity_window	(time_t *		begin,
 		return;
 	} else if (0 == strcmp (tz, "UTC")) {
 		seconds_east = 0;
-	} else if (0 == strcmp (tz, "CET")) {
+	} else if (0 == strcmp (tz, TZ_CET)) {
 		if (VBI_PIL_MONTH (pil) >= 3
 		    && VBI_PIL_MONTH (pil) <= 10) {
 			/* GNU libc mktime() changes to CEST if DST is
@@ -552,7 +558,7 @@ test_pil_validity_window	(void)
 		vbi_pil p = valid_dates[i];
 
 		assert_pil_validity_window (p, t1, "UTC");
-		assert_pil_validity_window (p, t1, "CET");
+		assert_pil_validity_window (p, t1, TZ_CET);
 		assert_pil_validity_window (p, t1, NULL);
 	}
 
@@ -560,7 +566,7 @@ test_pil_validity_window	(void)
 		vbi_pil p = normal_dates[i];
 
 		assert_pil_validity_window (p, t1, "UTC");
-		assert_pil_validity_window (p, t1, "CET");
+		assert_pil_validity_window (p, t1, TZ_CET);
 		assert_pil_validity_window (p, t1, NULL);
 	}
 
@@ -590,7 +596,7 @@ test_pil_validity_window	(void)
 		vbi_pil p = unallocated_dates[i];
 
 		assert_pil_validity_window (p, t1, "UTC", FALSE, EINVAL);
-		assert_pil_validity_window (p, t1, "CET", FALSE, EINVAL);
+		assert_pil_validity_window (p, t1, TZ_CET, FALSE, EINVAL);
 		assert_pil_validity_window (p, t1, NULL, FALSE, EINVAL);
 	}
 
@@ -599,7 +605,7 @@ test_pil_validity_window	(void)
 
 		assert_pil_validity_window (p, t1, "UTC", TRUE, 0,
 					    TIME_MIN, TIME_MAX);
-		assert_pil_validity_window (p, t1, "CET", TRUE, 0,
+		assert_pil_validity_window (p, t1, TZ_CET, TRUE, 0,
 					    TIME_MIN, TIME_MAX);
 		assert_pil_validity_window (p, t1, NULL, TRUE, 0,
 					    TIME_MIN, TIME_MAX);
@@ -608,14 +614,14 @@ test_pil_validity_window	(void)
 	/* Invalid day in year 2001, therefore indefinite time window. */
 	assert_pil_validity_window (VBI_PIL (2, 29, 12, 0), t1, "UTC",
 				    TRUE, 0, TIME_MIN, TIME_MAX);
-	assert_pil_validity_window (VBI_PIL (2, 29, 12, 0), t1, "CET",
+	assert_pil_validity_window (VBI_PIL (2, 29, 12, 0), t1, TZ_CET,
 				    TRUE, 0, TIME_MIN, TIME_MAX);
 	/* Valid day in year 2004. */
 	assert_pil_validity_window (VBI_PIL (2, 29, 12, 0),
 				    ztime ("20040101T000000"), "UTC");
 
 	assert_pil_validity_window (p1, (time_t) -1, "UTC");
-	assert_pil_validity_window (p1, (time_t) -1, "CET");
+	assert_pil_validity_window (p1, (time_t) -1, TZ_CET);
 
 	/* GNU libc setenv() doesn't seem to care. "" may be a shorthand
 	   for UTC. */
@@ -856,7 +862,7 @@ assert_pil_to_time		(vbi_pil		pil,
 		return;
 	} else if (0 == strcmp (tz, "UTC")) {
 		seconds_east = 0;
-	} else if (0 == strcmp (tz, "CET")) {
+	} else if (0 == strcmp (tz, TZ_CET)) {
 		if (VBI_PIL_MONTH (pil) >= 3
 		    && VBI_PIL_MONTH (pil) <= 10) {
 			/* GNU libc mktime() changes to CEST if DST is
@@ -910,7 +916,7 @@ test_pil_to_time		(void)
 		vbi_pil p = valid_dates[i];
 
 		assert_pil_to_time (p, t1, "UTC");
-		assert_pil_to_time (p, t1, "CET");
+		assert_pil_to_time (p, t1, TZ_CET);
 		assert_pil_to_time (p, t1, (const char *) NULL);
 	}
 
@@ -937,7 +943,7 @@ test_pil_to_time		(void)
 
 		assert_pil_to_time (p, t1, "UTC",
 				    /* exp_result */ -1, EINVAL);
-		assert_pil_to_time (p, t1, "CET",
+		assert_pil_to_time (p, t1, TZ_CET,
 				    /* exp_result */ -1, EINVAL);
 		assert_pil_to_time (p, t1, NULL,
 				    /* exp_result */ -1, EINVAL);
@@ -945,7 +951,7 @@ test_pil_to_time		(void)
 
 	assert_pil_to_time (VBI_PIL (2, 29, 12, 0), t1, "UTC",
 			    -1, EINVAL);
-	assert_pil_to_time (VBI_PIL (2, 29, 12, 0), t1, "CET",
+	assert_pil_to_time (VBI_PIL (2, 29, 12, 0), t1, TZ_CET,
 			    -1, EINVAL);
 	assert_pil_to_time (VBI_PIL (2, 29, 12, 0),
 			    ztime ("20040101T000000"), "UTC",
@@ -961,7 +967,7 @@ test_pil_to_time		(void)
 	}
 
 	assert_pil_to_time (p1, (time_t) -1, "UTC");
-	assert_pil_to_time (p1, (time_t) -1, "CET");
+	assert_pil_to_time (p1, (time_t) -1, TZ_CET);
 
 	if (TIME_MIN >= 0) {
 		t = TIME_MIN;

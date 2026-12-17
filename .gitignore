@@ -150,3 +150,13 @@ build-aux/missing
 build-aux/test-driver
 m4/*.m4
 m4/Makefile.in
+
+# gettext infrastructure, copied by autopoint
+ABOUT-NLS
+build-aux/config.rpath
+po/Makefile.in.in
+po/Rules-quot
+po/*.header
+po/*.insert-header
+po/*.sed
+po/*.sin

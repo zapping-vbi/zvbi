@@ -8,10 +8,8 @@ endif
 
 EXTRA_DIST = \
 	BUGS \
-	COPYING \
-	COPYING.LIB \
-	config.rpath \
-	depcomp \
+	COPYING.md \
+	README.md \
 	zvbi.spec.in
 
 DISTCLEANFILES = site_def.h
@@ -38,9 +36,6 @@ ACLOCAL_AMFLAGS = -I m4
 
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = zvbi-0.2.pc
-
-dist-hook:
-	chown -R 500:100 $(distdir)
 
 fsf-addr-update:
 	for dir in $(SUBDIRS); do \
