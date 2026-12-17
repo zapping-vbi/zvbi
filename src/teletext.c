@@ -1683,7 +1683,7 @@ enhance(vbi_decoder *vbi,
 				if (source == 0) /* illegal */
 					break;
 				else if (source == 1) { /* local */
-					int designation = (p->data >> 4) + ((p->address & 1) << 4);
+					int designation = (p->data >> 4) + ((p->address & 1) << 3);
 					int triplet = p->data & 15;
 
 					if (type != LOCAL_ENHANCEMENT_DATA || triplet > 12)
