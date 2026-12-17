@@ -664,7 +664,7 @@ xds_separator(vbi_decoder *vbi, uint8_t *buf)
 		if (!sp)
 			return;
 
-		if (sp->count >= 32 + 2) {
+		if (sp->count > (int) sizeof(sp->buffer)) {
 			XDS_SEP_DEBUG(printf("XDS packet length overflow, discard %d/0x%02x\n",
 			     	(sp - cc->sub_packet[0]) / elements(cc->sub_packet[0]),
 				(sp - cc->sub_packet[0]) % elements(cc->sub_packet[0])));
