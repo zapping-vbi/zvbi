@@ -1,7 +1,7 @@
 dnl Process this file with autoconf to produce a configure script.
 
 dnl Autoconf initialization
-AC_PREREQ([2.71])
+AC_PREREQ([2.69])
 AC_INIT([zvbi],[0.2.46])
 
 AC_CONFIG_SRCDIR(src/vbi.c)
