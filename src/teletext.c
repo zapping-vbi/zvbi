@@ -773,8 +773,11 @@ keyword(vbi_link *ld, uint8_t *p, int column,
 	*back = 0;
 
 	if (isdigit(*s)) {
+		/* more than 3 digits is not a page number (see below), stop
+		   accumulating before the int overflows */
 		for (i = 0; isdigit(s[i]); i++)
-			ld->pgno = ld->pgno * 16 + (s[i] & 15);
+			if (i < 4)
+				ld->pgno = ld->pgno * 16 + (s[i] & 15);
 
 		if (isdigit(s[-1]) || i > 3)
 			return i;
