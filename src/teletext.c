@@ -2565,7 +2565,7 @@ vbi_format_vt_page(vbi_decoder *vbi,
 			if (row == 0 && column < 8) {
 				raw = buf[column];
 				i++;
-			} else if ((raw = vbi_unpar8 (vtp->data.lop.raw[0][i++])) < 0)
+			} else if ((raw = vbi_unpar8 (((const uint8_t *) vtp->data.lop.raw)[i++])) < 0)
 				raw = ' ';
 
 			/* set-at spacing attributes */
@@ -2647,13 +2647,13 @@ vbi_format_vt_page(vbi_decoder *vbi,
 
 			case 0x0A:		/* end box */
 				if (column < (COLUMNS - 1)
-				    && vbi_unpar8 (vtp->data.lop.raw[0][i]) == 0x0a)
+				    && vbi_unpar8 (((const uint8_t *) vtp->data.lop.raw)[i]) == 0x0a)
 					ac.opacity = pg->page_opacity[row > 0];
 				break;
 
 			case 0x0B:		/* start box */
 				if (column < (COLUMNS - 1)
-				    && vbi_unpar8 (vtp->data.lop.raw[0][i]) == 0x0b)
+				    && vbi_unpar8 (((const uint8_t *) vtp->data.lop.raw)[i]) == 0x0b)
 					ac.opacity = pg->boxed_opacity[row > 0];
 				break;
 
