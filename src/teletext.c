@@ -794,8 +794,11 @@ keyword(vbi_link *ld, uint8_t *p, int column,
 
 		s += i += 1;
 
+		/* only one digit makes a subpage link (see below), stop
+		   accumulating before the int overflows */
 		for (ld->subno = j = 0; isdigit(s[j]); j++)
-			ld->subno = ld->subno * 16 + (s[j] & 15);
+			if (j < 2)
+				ld->subno = ld->subno * 16 + (s[j] & 15);
 
 		if (j > 1 || subno != ld->pgno || ld->subno > 0x99)
 			return i + j;
