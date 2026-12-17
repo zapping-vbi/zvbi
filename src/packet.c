@@ -237,7 +237,8 @@ parse_mot(struct ttx_magazine *mag, uint8_t *raw, int packet)
 	{
 		struct ttx_pop_link *pop;
 
-		pop = &mag->pop_link[0][(packet - 19) * 4];
+		pop = &mag->pop_link[(packet - 19) >> 1]
+				    [((packet - 19) & 1) * 4];
 
 		for (i = 0; i < 4; raw += 10, pop++, i++) {
 			int n[10];
