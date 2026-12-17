@@ -10,7 +10,7 @@ AC_CONFIG_MACRO_DIRS([m4])
 AC_CONFIG_AUX_DIR(build-aux)
 
 dnl Automake initialization
-AM_INIT_AUTOMAKE([1.16 check-news dist-bzip2])
+AM_INIT_AUTOMAKE([1.15 foreign check-news dist-bzip2])
 
 dnl Store the host string without "unknown" for cross-compile use
 host_str=$host
