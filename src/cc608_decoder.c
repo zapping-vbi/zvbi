@@ -1535,7 +1535,7 @@ resize_window			(_vbi_cc608_decoder *	cd,
 		(old_rows - new_rows)
 		* sizeof (ch->buffer[0][0]));
 
-	ch->dirty[curr_buffer] &= -1 << (row1 - new_rows);
+	ch->dirty[curr_buffer] &= ~0u << (row1 - new_rows);
 
 	display_event (cd, ch, /* flags */ 0);
 }
