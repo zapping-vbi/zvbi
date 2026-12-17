@@ -881,7 +881,7 @@ zap_links(vbi_page *pg, int row)
 	vbi_link ld;
 	vbi_char *acp;
 	vbi_bool link[43];
-	int i, j, n, b;
+	int i, j, n, b, len;
 
 	acp = &pg->text[row * EXT_COLUMNS];
 
@@ -897,7 +897,11 @@ zap_links(vbi_page *pg, int row)
 	buffer[j + 1] = ' ';
 	buffer[j + 2] = 0;
 
-	for (i = 0; i < COLUMNS; i += n) { 
+	/* Double width characters leave fewer than COLUMNS characters,
+	   the rest of the buffer is not initialized. */
+	len = j;
+
+	for (i = 0; i < len; i += n) { 
 		n = keyword(&ld, buffer, i + 1,
 			pg->pgno, pg->subno, &b);
 
