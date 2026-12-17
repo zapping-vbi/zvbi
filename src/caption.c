@@ -218,7 +218,7 @@ xds_decoder(vbi_decoder *vbi, int _class, int type,
 			lhour = buffer[1] & 63;
 			lmin = buffer[0] & 63;
 
-			if (length >= 3) {
+			if (length >= 4) {
 				ehour = buffer[3] & 63;
 				emin = buffer[2] & 63;
 
@@ -425,7 +425,7 @@ xds_decoder(vbi_decoder *vbi, int _class, int type,
 		{
 			vbi_aspect_ratio *r = &e.ev.aspect;
 
-			if (length > 3)
+			if (length < 2 || length > 3)
 				return;
 
 			memset(&e, 0, sizeof(e));
@@ -664,7 +664,7 @@ xds_separator(vbi_decoder *vbi, uint8_t *buf)
 		if (!sp)
 			return;
 
-		if (sp->count >= 32 + 2) {
+		if (sp->count > (int) sizeof(sp->buffer)) {
 			XDS_SEP_DEBUG(printf("XDS packet length overflow, discard %d/0x%02x\n",
 			     	(sp - cc->sub_packet[0]) / elements(cc->sub_packet[0]),
 				(sp - cc->sub_packet[0]) % elements(cc->sub_packet[0])));
