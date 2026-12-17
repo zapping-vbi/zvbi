@@ -502,7 +502,6 @@ strndup_iconv_from_ucs2		(unsigned long *	out_size,
 
 	{
 		char *d;
-		uint32_t *d32;
 
 		for (;;) {
 			vbi_iconv_t *cd;
@@ -560,8 +559,8 @@ strndup_iconv_from_ucs2		(unsigned long *	out_size,
 		if (NULL != out_size)
 			*out_size = d - buffer;
 
-		d32 = (uint32_t *) d;
-		*d32 = 0;
+		/* d is not aligned for uint32_t */
+		memset (d, 0, 4);
 	}
 
 #else /* !HAVE_ICONV */
