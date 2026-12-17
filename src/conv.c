@@ -511,7 +511,8 @@ strndup_iconv_from_ucs2		(unsigned long *	out_size,
 			size_t s_left;
 			size_t r;
 
-			d_left = src_length * 4;
+			/* + 4: room for the UCS-4 NUL even when src_length is 0 */
+			d_left = src_length * 4 + 4;
 			if (buffer_size > 0)
 				d_left = buffer_size * 2;
 
