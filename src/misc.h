@@ -52,8 +52,10 @@
 #  define unlikely(expr) __builtin_expect(expr, 0)
 #endif
 
-#undef __i386__
-#undef __i686__
+// TODO: Determine why i386 and i686 target architectures were
+// unconditionally undefined.
+// #undef __i386__
+// #undef __i686__
 /* FIXME #cpu is deprecated
 #if #cpu (i386)
 #  define __i386__ 1
@@ -156,8 +158,10 @@ do {									\
 
 #define likely(expr) (expr)
 #define unlikely(expr) (expr)
-#undef __i386__
-#undef __i686__
+// TODO: Determine why i386 and i686 target architectures were
+// unconditionally undefined.
+// #undef __i386__
+// #undef __i686__
 
 static char *
 PARENT_HELPER (char *p, unsigned int offset)
