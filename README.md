@@ -104,7 +104,9 @@
   Contributing
   ============
 
-  Contributions are always welcome. Please feel free to write issues and patches, as well as create pull requests. When submitting pull requests, please create your own local branch first to merge into main.
+  Contributions are always welcome. Please feel free to write issues and patches, as well as create pull requests. When submitting pull requests, please create your own local branch first to merge into main. Please ensure that each pull request addresses one issue; do not submit multiple fixes and/or features in one pull request.
+
+  **Security related issues should be reported privately to the maintainer.**
   
   zvbi relevant bugs will be moved from [Sourceforge](https://sourceforge.net/p/zapping/bugs/) to github issues on this repo.
 
