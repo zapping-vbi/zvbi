@@ -1,3 +1,11 @@
+libzvbi 0.2.47, 2026-12-23
+--------------------------
+Caption conformance improvements.
+
+Relax autotools versions requirements.
+
+Apply security updates.
+
 libzvbi 0.2.46, 2026-10-22
 --------------------------
 Apply security updates.

@@ -1,3 +1,21 @@
+2026-12-23 Ileana Dumitrescu  <ileanadumitrescu95@gmail.com>
+
+	* Release 0.2.47
+
+	* configure.ac: Relax autotools version requirements.
+	    - Lower automake requirement from 1.16 to 1.15, use foreign mode.
+	    - Lower AC_PREREQ from 2.71 to 2.69.
+	    - Require gettext >= 0.19.6
+	* libzvbi: Caption improvements via CEA-608 conformance suite.
+	    - Fix core decoder and renderer issues.
+	    - Extend the font set to include additional glyphs for international
+	      characters not previously supported but present in the standard.
+	    - Additional regression testing.
+	* src/misc.h: Remove unconditional undef for i386/i686.
+	* src/packet.c: Fix out-of-bounds write in parse_btt().
+	* src/pfc_demux.c: Fix 1-byte over-read in _vbi_pfc_demux_decode().
+	* src/xds_demux.c: Fix out-of-bounds write in vbi_xds_demux_feed().
+
 2026-10-22 Ileana Dumitrescu  <ileanadumitrescu95@gmail.com>
 
 	* Release 0.2.46

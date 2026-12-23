@@ -1,13 +1,13 @@
 # English translations for zvbi package.
-# Copyright (C) 2013 Your name here
+# Copyright (C) 2026 Michael H. Schimek
 # This file is distributed under the same license as the zvbi package.
-# Automatically generated, 2013.
+# Automatically generated, 2026.
 #
 # All this catalog "translates" are quotation characters.
 # The msgids must be ASCII and therefore cannot contain real quotation
 # characters, only substitutes like grave accent (0x60), apostrophe (0x27)
 # and double quote (0x22). These substitutes look strange; see
-# http://www.cl.cam.ac.uk/~mgk25/ucs/quotes.html
+# https://www.cl.cam.ac.uk/~mgk25/ucs/quotes.html
 #
 # This catalog translates grave accent (0x60) and apostrophe (0x27) to
 # left single quotation mark (U+2018) and right single quotation mark (U+2019).
@@ -27,10 +27,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: zvbi 0.2.46\n"
+"Project-Id-Version: zvbi 0.2.47\n"
 "Report-Msgid-Bugs-To: mschimek@users.sf.net\n"
-"POT-Creation-Date: 2024-11-29 16:28+0200\n"
-"PO-Revision-Date: 2013-08-28 16:25+0200\n"
+"POT-Creation-Date: 2026-11-08 18:50+0200\n"
+"PO-Revision-Date: 2026-11-08 18:50+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en@quot\n"
@@ -39,11 +39,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/exp-gfx.c:797
+#: src/exp-gfx.c:816
 msgid "Correct aspect ratio"
 msgstr "Correct aspect ratio"
 
-#: src/exp-gfx.c:798
+#: src/exp-gfx.c:817
 msgid ""
 "Approach an image aspect ratio similar to a real TV. This will double the "
 "image size."
@@ -51,63 +51,63 @@ msgstr ""
 "Approach an image aspect ratio similar to a real TV. This will double the "
 "image size."
 
-#: src/exp-gfx.c:802
+#: src/exp-gfx.c:821
 msgid "Include transparency"
 msgstr "Include transparency"
 
-#: src/exp-gfx.c:803
+#: src/exp-gfx.c:822
 msgid "If not enabled, transparency is mapped to black."
 msgstr "If not enabled, transparency is mapped to black."
 
-#: src/exp-gfx.c:805
+#: src/exp-gfx.c:824
 msgid "Include page title"
 msgstr "Include page title"
 
-#: src/exp-gfx.c:806
+#: src/exp-gfx.c:825
 msgid "Embed a title string which names network and page number."
 msgstr "Embed a title string which names network and page number."
 
-#: src/exp-gfx.c:908 src/exp-html.c:268
+#: src/exp-gfx.c:927 src/exp-html.c:268
 #, c-format
 msgid "Teletext Page %3x.%x"
 msgstr "Teletext Page %3x.%x"
 
-#: src/exp-gfx.c:912 src/exp-html.c:271
+#: src/exp-gfx.c:931 src/exp-html.c:271
 #, c-format
 msgid "Teletext Page %3x"
 msgstr "Teletext Page %3x"
 
-#: src/exp-gfx.c:1121
+#: src/exp-gfx.c:1140
 msgid "PPM"
 msgstr "PPM"
 
-#: src/exp-gfx.c:1122
+#: src/exp-gfx.c:1141
 msgid "Export this page as raw PPM image"
 msgstr "Export this page as raw PPM image"
 
-#: src/exp-gfx.c:1612
+#: src/exp-gfx.c:1631
 msgid "XPM"
 msgstr "XPM"
 
-#: src/exp-gfx.c:1613
+#: src/exp-gfx.c:1632
 msgid "Export this page as XPM image"
 msgstr "Export this page as XPM image"
 
-#: src/exp-gfx.c:1807
+#: src/exp-gfx.c:1826
 #, c-format
 msgid "Unable to allocate %d byte buffer."
 msgstr "Unable to allocate %d byte buffer."
 
-#: src/exp-gfx.c:1813
+#: src/exp-gfx.c:1832
 #, c-format
 msgid "Unable to allocate %d KB image buffer."
 msgstr "Unable to allocate %d KB image buffer."
 
-#: src/exp-gfx.c:1877
+#: src/exp-gfx.c:1896
 msgid "PNG"
 msgstr "PNG"
 
-#: src/exp-gfx.c:1878
+#: src/exp-gfx.c:1897
 msgid "Export this page as PNG image"
 msgstr "Export this page as PNG image"
 
@@ -574,10 +574,8 @@ msgid "Incompatible server version %u.%u.%u."
 msgstr "Incompatible server version %u.%u.%u."
 
 #: src/proxy-client.c:766
-#, fuzzy
-#| msgid "Incompatible server architecture (endianess mismatch)."
 msgid "Incompatible server architecture (endianness mismatch)."
-msgstr "Incompatible server architecture (endianess mismatch)."
+msgstr "Incompatible server architecture (endianness mismatch)."
 
 #: src/proxy-client.c:1871 src/proxy-client.c:1919
 msgid "Proxy client interface not compiled."

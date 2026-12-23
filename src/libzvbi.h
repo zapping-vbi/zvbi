@@ -27,7 +27,7 @@
 
 #define VBI_VERSION_MAJOR 0
 #define VBI_VERSION_MINOR 2
-#define VBI_VERSION_MICRO 46
+#define VBI_VERSION_MICRO 47
 
 #ifdef __cplusplus
 extern "C" {
