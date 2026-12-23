@@ -827,7 +827,7 @@ word_break(struct caption *cc, cc_channel *ch, int upd)
 	 */
 
 	update(ch);
-	render(ch->pg + 1, ch->row);
+	render(ch->pg + (ch->hidden ^ 1), ch->row);
 }
 
 static inline void

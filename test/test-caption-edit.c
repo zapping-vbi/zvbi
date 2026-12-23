@@ -674,6 +674,58 @@ test_extended_characters(void)
 	return ok;
 }
 
+/*
+ *  vbi_page.dirty must cover the row a word appears on in paint-on and
+ *  roll-up, whichever way round End Of Caption left the two memories.
+ */
+static int
+test_dirty_rows(void)
+{
+	int ok = 1;
+	int roll_up, swaps;
+
+	for (roll_up = 0; roll_up <= 1; ++roll_up) {
+		for (swaps = 0; swaps <= 2; ++swaps) {
+			vbi_decoder *vbi = vbi_decoder_new();
+			vbi_page pg;
+			int i;
+
+			for (i = 0; i < swaps; ++i) {
+				RCL(vbi);
+				EOC(vbi);
+			}
+
+			if (roll_up)
+				RU(vbi, 2);
+			else
+				ctl(vbi, 0x14, 0x29); /* RDC */
+			pac(vbi, 15, 0);
+
+			/* Forget the changes made so far. */
+			vbi_fetch_cc_page(vbi, &pg, 1, TRUE);
+			vbi_unref_page(&pg);
+
+			text(vbi, "Hi ");
+
+			vbi_fetch_cc_page(vbi, &pg, 1, TRUE);
+			if (pg.dirty.y0 > 14 || pg.dirty.y1 < 14) {
+				fprintf(stderr, "dirty rows: %s after %d EOC: "
+					"%d..%d does not include row 15\n",
+					roll_up ? "roll-up" : "paint-on",
+					swaps, pg.dirty.y0 + 1,
+					pg.dirty.y1 + 1);
+				ok = 0;
+			}
+			vbi_unref_page(&pg);
+
+			ok &= expect(vbi, "dirty rows", 15, 1, 'H');
+			vbi_decoder_delete(vbi);
+		}
+	}
+
+	return ok;
+}
+
 int
 main(void)
 {
@@ -694,5 +746,6 @@ main(void)
 	ok &= test_roll_up_depth_change();
 	ok &= test_roll_up_eoc_swap();
 	ok &= test_extended_characters();
+	ok &= test_dirty_rows();
 	return ok ? 0 : 1;
 }
