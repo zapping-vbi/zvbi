@@ -576,7 +576,7 @@ parse_mip_page(vbi_decoder *vbi, cache_page *vtp,
 		(*subp_index)++;
 
 		if ((subc = vbi_unham16p (raw)
-		     | (vbi_unham8 (raw[2]) << 8)) < 0)
+		     | (vbi_unham8 (raw[2]) * 256)) < 0)
 			return FALSE;
 
 		if ((code & 15) == 1)
