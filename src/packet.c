@@ -237,7 +237,8 @@ parse_mot(struct ttx_magazine *mag, uint8_t *raw, int packet)
 	{
 		struct ttx_pop_link *pop;
 
-		pop = &mag->pop_link[0][(packet - 19) * 4];
+		pop = &mag->pop_link[(packet - 19) >> 1]
+				    [((packet - 19) & 1) * 4];
 
 		for (i = 0; i < 4; raw += 10, pop++, i++) {
 			int n[10];
@@ -290,7 +291,7 @@ parse_mot(struct ttx_magazine *mag, uint8_t *raw, int packet)
 			if (err < 0)
 				continue;
 
-			mag->drcs_link[0][index] = (((n[0] & 7) ? : 8) << 8) + (n[1] << 4) + n[2];
+			mag->drcs_link[index >> 3][index & 7] = (((n[0] & 7) ? : 8) << 8) + (n[1] << 4) + n[2];
 
 			/* n[3] number of subpages ignored */
 		}
@@ -1639,7 +1640,7 @@ store_lop(vbi_decoder *vbi, const cache_page *vtp)
 			int i;
 
 			for (i = 0; i < 40; i++)
-				putchar(_vbi_to_ascii (vtp->data.unknown.raw[0][i]));
+				putchar(_vbi_to_ascii (((const uint8_t *) vtp->data.unknown.raw)[i]));
 			putchar('\r');
 			fflush(stdout);
 		}
