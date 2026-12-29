@@ -76,7 +76,7 @@ src/ccfont2.xbm
 src/ccfont2.xbm.tmp
 src/wstfont2.xbm
 src/wstfont2.xbm.tmp
-src/xbmfont-tmp
+src/*.xbm-gen
 config.h
 config.h.in
 config.log

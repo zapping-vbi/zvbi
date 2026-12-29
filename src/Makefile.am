@@ -141,18 +141,20 @@ libzvbi_chains_la_SOURCES = \
 # The font images are generated from their glyph files by a program which
 # is run during the build, with the build machine's compiler.
 ccfont2.xbm: xbmfont.c ccfont2.glyphs
-	$(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) -o xbmfont-tmp $(srcdir)/xbmfont.c
-	./xbmfont-tmp < $(srcdir)/ccfont2.glyphs > $@.tmp
+	$(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) -o $@-gen $(srcdir)/xbmfont.c
+	./$@-gen < $(srcdir)/ccfont2.glyphs > $@.tmp
 	mv $@.tmp $@
-	rm -f xbmfont-tmp xbmfont-tmp.exe
+	rm -f $@-gen $@-gen.exe
 
 wstfont2.xbm: xbmfont.c wstfont2.glyphs
-	$(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) -o xbmfont-tmp $(srcdir)/xbmfont.c
-	./xbmfont-tmp < $(srcdir)/wstfont2.glyphs > $@.tmp
+	$(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) -o $@-gen $(srcdir)/xbmfont.c
+	./$@-gen < $(srcdir)/wstfont2.glyphs > $@.tmp
 	mv $@.tmp $@
-	rm -f xbmfont-tmp xbmfont-tmp.exe
+	rm -f $@-gen $@-gen.exe
 
-CLEANFILES = ccfont2.xbm.tmp wstfont2.xbm.tmp xbmfont-tmp xbmfont-tmp.exe
+CLEANFILES = \
+	ccfont2.xbm.tmp ccfont2.xbm-gen ccfont2.xbm-gen.exe \
+	wstfont2.xbm.tmp wstfont2.xbm-gen wstfont2.xbm-gen.exe
 
 MAINTAINERCLEANFILES = ccfont2.xbm wstfont2.xbm
 
