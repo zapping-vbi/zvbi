@@ -1052,7 +1052,14 @@ vbi3_raw_decoder_add_services	(vbi3_raw_decoder *	rd,
 		     par->payload,
 		     par->bit_rate,
 		     par->modulation)) {
-			assert (!"bit_slicer_set_params");
+			/* e.g. a sample format the bit slicer does not
+			   support (VBI_PIXFMT_PAL8) although the sampling
+			   parameters passed the check above */
+			warning (&rd->log,
+				 "Cannot slice service 0x%08x (%s) with "
+				 "these sampling parameters.",
+				 par->id, par->label);
+			continue;
 		}
 
 		vbi3_bit_slicer_set_log_fn (&job->slicer,

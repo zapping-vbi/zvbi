@@ -1080,6 +1080,29 @@ vbi3_bit_slicer_set_params	(vbi3_bit_slicer *	bs,
 		break;
 	}
 
+	/* For each of the data_bits FRC and payload bits SAMPLE() reads
+	   the sample at, and the one after, phase_shift + n * step (in
+	   1/256 samples) from the end of the CRI; the low pass slicer
+	   reads 1 << LP_AVG samples from there, starting one sample later.
+	   Stop searching for the CRI where these reads would go past the
+	   end of the line. */
+	if (data_bits > 0) {
+		unsigned int last;
+
+		last = (bs->phase_shift + (data_bits - 1) * bs->step) >> 8;
+		if (low_pass_bit_slicer_Y8 == bs->func)
+			last += 1 << LP_AVG;
+		else
+			last += 1;
+		if (last >= samples_per_line)
+			cri_end = sample_offset;
+		else if (cri_end > samples_per_line - last)
+			cri_end = samples_per_line - last;
+		if (cri_end < sample_offset)
+			cri_end = sample_offset;
+		bs->cri_samples = cri_end - sample_offset;
+	}
+
 	return TRUE;
 
  failure:
