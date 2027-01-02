@@ -274,7 +274,7 @@ vbi_page_table_next_subpage	(const vbi_page_table *pt,
 		}
 	}
 
-	mask = -1 << (next_pgno & 31);
+	mask = 0xFFFFFFFFu << (next_pgno & 31);
 	offset = (next_pgno - 0x100) >> 5;
 	mask &= pt->pages[offset];
 
@@ -745,11 +745,11 @@ vbi_page_table_remove_pages	(vbi_page_table *	pt,
 	remove_subpages_in_page_range (pt, first_pgno, last_pgno);
 
 	/* 0 -> 0xFFFF FFFF, 1 -> 0xFFFF FFFE, 31 -> 0x8000 0000. */
-	first_mask = -1 << (first_pgno & 31);
+	first_mask = 0xFFFFFFFFu << (first_pgno & 31);
 	first_offset = (first_pgno - 0x100) >> 5;
 
 	/* 0 -> 0x01, 1 -> 0x03, 31 -> 0xFFFF FFFF. */
-	last_mask = ~(-2 << (last_pgno & 31));
+	last_mask = ~(0xFFFFFFFEu << (last_pgno & 31));
 	last_offset = (last_pgno - 0x100) >> 5;
 
 	if (first_offset != last_offset) {
@@ -821,11 +821,11 @@ vbi_page_table_add_pages	(vbi_page_table *	pt,
 	remove_subpages_in_page_range (pt, first_pgno, last_pgno);
 
 	/* 0 -> 0xFFFF FFFF, 1 -> 0xFFFF FFFE, 31 -> 0x8000 0000. */
-	first_mask = -1 << (first_pgno & 31);
+	first_mask = 0xFFFFFFFFu << (first_pgno & 31);
 	first_offset = (first_pgno - 0x100) >> 5;
 
 	/* 0 -> 0x01, 1 -> 0x03, 31 -> 0xFFFF FFFF. */
-	last_mask = ~(-2 << (last_pgno & 31));
+	last_mask = ~(0xFFFFFFFEu << (last_pgno & 31));
 	last_offset = (last_pgno - 0x100) >> 5;
 
 	if (first_offset != last_offset) {
