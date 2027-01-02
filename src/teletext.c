@@ -773,8 +773,11 @@ keyword(vbi_link *ld, uint8_t *p, int column,
 	*back = 0;
 
 	if (isdigit(*s)) {
+		/* more than 3 digits is not a page number (see below), stop
+		   accumulating before the int overflows */
 		for (i = 0; isdigit(s[i]); i++)
-			ld->pgno = ld->pgno * 16 + (s[i] & 15);
+			if (i < 4)
+				ld->pgno = ld->pgno * 16 + (s[i] & 15);
 
 		if (isdigit(s[-1]) || i > 3)
 			return i;
@@ -791,8 +794,11 @@ keyword(vbi_link *ld, uint8_t *p, int column,
 
 		s += i += 1;
 
+		/* only one digit makes a subpage link (see below), stop
+		   accumulating before the int overflows */
 		for (ld->subno = j = 0; isdigit(s[j]); j++)
-			ld->subno = ld->subno * 16 + (s[j] & 15);
+			if (j < 2)
+				ld->subno = ld->subno * 16 + (s[j] & 15);
 
 		if (j > 1 || subno != ld->pgno || ld->subno > 0x99)
 			return i + j;
@@ -878,7 +884,7 @@ zap_links(vbi_page *pg, int row)
 	vbi_link ld;
 	vbi_char *acp;
 	vbi_bool link[43];
-	int i, j, n, b;
+	int i, j, n, b, len;
 
 	acp = &pg->text[row * EXT_COLUMNS];
 
@@ -894,7 +900,11 @@ zap_links(vbi_page *pg, int row)
 	buffer[j + 1] = ' ';
 	buffer[j + 2] = 0;
 
-	for (i = 0; i < COLUMNS; i += n) { 
+	/* Double width characters leave fewer than COLUMNS characters,
+	   the rest of the buffer is not initialized. */
+	len = j;
+
+	for (i = 0; i < len; i += n) { 
 		n = keyword(&ld, buffer, i + 1,
 			pg->pgno, pg->subno, &b);
 
@@ -1676,7 +1686,7 @@ enhance(vbi_decoder *vbi,
 				if (source == 0) /* illegal */
 					break;
 				else if (source == 1) { /* local */
-					int designation = (p->data >> 4) + ((p->address & 1) << 4);
+					int designation = (p->data >> 4) + ((p->address & 1) << 3);
 					int triplet = p->data & 15;
 
 					if (type != LOCAL_ENHANCEMENT_DATA || triplet > 12)
@@ -1712,7 +1722,7 @@ enhance(vbi_decoder *vbi,
 						pgno = vtp->data.lop.link[25].pgno;
 
 						if (NO_PAGE(pgno)) {
-							if ((i = mag->pop_lut[vtp->pgno & 0xFF]) == 0) {
+							if ((i = mag->pop_lut[vtp->pgno & 0xFF]) <= 0) {
 								printv("... MOT pop_lut empty\n");
 								return FALSE; /* has no link (yet) */
 							}
@@ -2029,7 +2039,7 @@ enhance(vbi_decoder *vbi,
 						pgno = vtp->data.lop.link[25].pgno;
 
 						if (NO_PAGE(pgno)) {
-							if ((i = mag->drcs_lut[vtp->pgno & 0xFF]) == 0) {
+							if ((i = mag->drcs_lut[vtp->pgno & 0xFF]) <= 0) {
 								printv("... MOT drcs_lut empty\n");
 								return FALSE; /* has no link (yet) */
 							}
@@ -2291,7 +2301,7 @@ default_object_invocation	(vbi_decoder *		vbi,
 	struct ttx_pop_link *pop;
 	int i, order;
 
-	if (!(i = mag->pop_lut[vtp->pgno & 0xFF]))
+	if ((i = mag->pop_lut[vtp->pgno & 0xFF]) <= 0)
 		return FALSE; /* has no link (yet) */
 
 	pop = &mag->pop_link[1][i];
@@ -2562,7 +2572,7 @@ vbi_format_vt_page(vbi_decoder *vbi,
 			if (row == 0 && column < 8) {
 				raw = buf[column];
 				i++;
-			} else if ((raw = vbi_unpar8 (vtp->data.lop.raw[0][i++])) < 0)
+			} else if ((raw = vbi_unpar8 (((const uint8_t *) vtp->data.lop.raw)[i++])) < 0)
 				raw = ' ';
 
 			/* set-at spacing attributes */
@@ -2644,13 +2654,13 @@ vbi_format_vt_page(vbi_decoder *vbi,
 
 			case 0x0A:		/* end box */
 				if (column < (COLUMNS - 1)
-				    && vbi_unpar8 (vtp->data.lop.raw[0][i]) == 0x0a)
+				    && vbi_unpar8 (((const uint8_t *) vtp->data.lop.raw)[i]) == 0x0a)
 					ac.opacity = pg->page_opacity[row > 0];
 				break;
 
 			case 0x0B:		/* start box */
 				if (column < (COLUMNS - 1)
-				    && vbi_unpar8 (vtp->data.lop.raw[0][i]) == 0x0b)
+				    && vbi_unpar8 (((const uint8_t *) vtp->data.lop.raw)[i]) == 0x0b)
 					ac.opacity = pg->boxed_opacity[row > 0];
 				break;
 
