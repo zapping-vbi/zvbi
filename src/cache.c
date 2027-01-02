@@ -1395,6 +1395,13 @@ _vbi_cache_foreach_page		(vbi_cache *		ca,
 				--ps;
 
 				if (pgno < 0x100) {
+					/* A second wrap means no cached page
+					   was found in a whole round (the page
+					   statistics can disagree with the
+					   cache), and the callback, which
+					   ends the search, never ran. */
+					if (wrapped)
+						return 0;
 					pgno = 0x8FF;
 					ps = cache_network_page_stat(cn, pgno);
 					wrapped = TRUE;
@@ -1406,6 +1413,8 @@ _vbi_cache_foreach_page		(vbi_cache *		ca,
 				++ps;
 
 				if (pgno > 0x8FF) {
+					if (wrapped)
+						return 0; /* see above */
 					pgno = 0x100;
 					ps = cache_network_page_stat(cn, pgno);
 					wrapped = TRUE;
